@@ -1,0 +1,54 @@
+KERNEL_DIR=private/msm-google
+
+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.aarch64
+
+DEFCONFIG=eos_gki_defconfig
+FRAGMENT_DEFCONFIG=${ROOT_DIR}/private/devices/google/eos/eos_gki.fragment
+
+PRE_DEFCONFIG_CMDS="KCONFIG_CONFIG=${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/configs/${DEFCONFIG} \
+${ROOT_DIR}/${KERNEL_DIR}/scripts/kconfig/merge_config.sh -m -r \
+${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/configs/gki_defconfig ${FRAGMENT_DEFCONFIG}"
+
+POST_DEFCONFIG_CMDS="rm ${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/configs/${DEFCONFIG}"
+
+MAKE_GOALS="
+modules
+vendor/qcom/monaco.dtb
+vendor/qcom/monacop.dtb
+"
+
+FILES="
+arch/arm64/boot/dts/vendor/qcom/monaco.dtb
+arch/arm64/boot/dts/vendor/qcom/monacop.dtb
+"
+
+# Ensure the GKI kernel headers do not overwrite our headers
+GKI_SKIP_CP_KERNEL_HDR=1
+
+BUILD_BOOT_IMG=1
+BOOT_IMAGE_HEADER_VERSION=4
+KERNEL_BINARY=Image
+
+# TODO: Set this to 1 when Eos dtbo compilation is ready.
+BUILD_DTBO_IMG=
+MKDTIMG_FLAGS="--page_size=4096 --id=/:board_id --rev=/:board_rev"
+MKDTIMG_DTBOS="arch/arm64/boot/dts/google/eos/*.dtb"
+
+LZ4_RAMDISK=1
+
+BUILD_INITRAMFS=1
+
+TRIM_UNUSED_MODULES=1
+
+BUILD_VENDOR_KERNEL_BOOT=1
+MODULES_LIST=private/devices/google/eos/vendor_kernel_boot_modules.eos
+
+VENDOR_DLKM_MODULES_LIST=private/devices/google/eos/vendor_dlkm_modules.eos
+VENDOR_DLKM_MODULES_BLOCKLIST=private/devices/google/eos/vendor_dlkm.blocklist.eos
+
+EXT_MODULES=""
+
+if [[ -n "${GKI_BUILD_CONFIG_FRAGMENT}" ]]; then
+  . ${GKI_BUILD_CONFIG_FRAGMENT}
+fi
