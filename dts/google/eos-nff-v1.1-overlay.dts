@@ -1,0 +1,14 @@
+// SPDX-License-Identifier: GPL-2.0
+
+/dts-v1/;
+/plugin/;
+
+#include "eos-nff-v1.X.dtsi"
+//#include "../vendor/qcom/audio/monaco-slate-audio-overlay.dtsi"
+
+/ {
+	model = "Google Eos NFF 1.1";
+	qcom,board-id = <0x010022 0x1>;
+	board_id = <0x020401>;
+	board_rev = <0x010100>;
+};

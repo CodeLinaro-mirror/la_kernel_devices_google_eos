@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: GPL-2.0
+
+#include "../google-dts-base/sw5100-qcc5100.dtsi"
+#include "eos-common.dtsi"
+#include "eos-haptics-v1.dtsi"
+#include "eos-slate.dtsi"
+#include "eos-nfc-v1.dtsi"
+#include "eos-uwb-v1.dtsi"
+//#include "eos-crown.dtsi"

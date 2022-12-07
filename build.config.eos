@@ -14,13 +14,14 @@ POST_DEFCONFIG_CMDS="rm ${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/configs/${DEFCONFIG
 
 MAKE_GOALS="
 modules
+dtbs
 vendor/qcom/monaco.dtb
 vendor/qcom/monacop.dtb
 "
 
 FILES="
-arch/arm64/boot/dts/vendor/qcom/monaco.dtb
-arch/arm64/boot/dts/vendor/qcom/monacop.dtb
+vendor/qcom/monaco.dtb
+vendor/qcom/monacop.dtb
 "
 
 # Ensure the GKI kernel headers do not overwrite our headers
@@ -30,10 +31,13 @@ BUILD_BOOT_IMG=1
 BOOT_IMAGE_HEADER_VERSION=4
 KERNEL_BINARY=Image
 
-# TODO: Set this to 1 when Eos dtbo compilation is ready.
-BUILD_DTBO_IMG=
+DTS_EXT_DIR="private/devices/google/eos/dts"
+BUILD_DTBO_IMG=1
 MKDTIMG_FLAGS="--page_size=4096 --id=/:board_id --rev=/:board_rev"
-MKDTIMG_DTBOS="arch/arm64/boot/dts/google/eos/*.dtb"
+# These paths need to be relative to KERNEL_DIR.
+MKDTIMG_DTBOS="
+../devices/google/eos/dts/google/*.dtbo
+"
 
 LZ4_RAMDISK=1
 

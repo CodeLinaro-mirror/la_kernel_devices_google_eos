@@ -1,0 +1,69 @@
+// SPDX-License-Identifier: GPL-2.0
+
+&qupv3_se3_spi {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	status = "ok";
+	sr100@0 {
+		compatible = "nxp,sr100";
+		status = "ok";
+		reg = <0>;
+		spi-max-frequency = <16000000>;
+		nxp,sr100-irq = <&tlmm 102 0x00>;
+		nxp,sr100-ce = <&tlmm 101 0x00>;
+		nxp,sr100-ri = <&tlmm 37 0x00>;
+		nxp,sr100-dig-supply = <&L17A>;
+		nxp,sr100-rf-supply = <&L16A>;
+		pinctrl-names = "default", "sleep";
+		pinctrl-0  = <&uwb_gpio_in_active &uwb_gpio_out_active>;
+		pinctrl-1  = <&uwb_gpio_in_sleep &uwb_gpio_out_sleep>;
+	};
+};
+
+&tlmm {
+	uwb_pins {
+		uwb_gpio_out_active: uwb-gpio-out-active {
+			mux {
+				pins = "gpio101", "gpio37";
+				function = "gpio";
+			};
+			config {
+				pins = "gpio101", "gpio37";
+				drive-strength = <6>;
+				bias-disable;
+			};
+		};
+		uwb_gpio_out_sleep: uwb-gpio-out-sleep {
+			mux {
+				pins = "gpio101", "gpio37";
+				function = "gpio";
+			};
+			config {
+				pins = "gpio101", "gpio37";
+				bias-pull-down;
+			};
+		};
+		uwb_gpio_in_active: uwb-gpio-in-active {
+			mux {
+				pins = "gpio102";
+				function = "gpio";
+			};
+			config {
+				pins = "gpio102";
+				bias-disable;
+				input-enable;
+			};
+		};
+		uwb_gpio_in_sleep: uwb-gpio-in-sleep {
+			mux {
+				pins = "gpio102";
+				function = "gpio";
+			};
+			config {
+				pins = "gpio102";
+				bias-pull-down;
+			};
+		};
+	};
+};

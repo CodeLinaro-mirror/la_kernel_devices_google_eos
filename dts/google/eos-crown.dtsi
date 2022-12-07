@@ -1,0 +1,75 @@
+// SPDX-License-Identifier: GPL-2.0
+
+#include <dt-bindings/interrupt-controller/irq.h>
+
+&tlmm {
+	pmx_rot_switch_active {
+		pix_int_active: pix_int_active {
+			mux {
+				pins = "gpio33";
+				function = "gpio";
+			};
+			config {
+				pins = "gpio33";
+				drive-strength = <4>;
+				bias-no-pull;
+			};
+		};
+	};
+	pmx_rot_switch_suspend {
+		pix_int_suspend: pix_int_suspend {
+			mux {
+				pins = "gpio33";
+				function = "gpio";
+			};
+			config {
+				pins = "gpio33";
+				drive-strength = <2>;
+				bias-no-pull;
+			};
+		};
+	};
+	pmx_rot_switch_release {
+		pix_release: pix_release {
+			mux {
+				pins = "gpio33";
+				function = "gpio";
+			};
+			config {
+				pins = "gpio33";
+				drive-strength = <2>;
+				bias-no-pull;
+			};
+		};
+	};
+};
+
+&qupv3_se0_i2c {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	status = "ok";
+
+	pixart_pat9126@75 {
+		status = "okay";
+		compatible = "pixart,pat9126";
+		reg = <0x75>;
+		pixart,inverse-x;
+		interrupt-parent = <&tlmm>;
+		interrupts = <33 IRQ_TYPE_LEVEL_LOW>;
+		pixart,vld-supply = <&L28A>; /* VLD: L28 */
+		pixart,vld-active-load = <11000>;
+		pixart,vld-sleep-load = <350>;
+		pixart,vdd-supply = <&L20A>; /* VDD: L20 */
+		pixart,vdd-active-load = <11000>;
+		pixart,vdd-sleep-load = <350>;
+		pixart,irq-gpio = <&tlmm 33 IRQ_TYPE_LEVEL_LOW>;
+		pinctrl-names = "pmx_rot_switch_active",
+				"pmx_rot_switch_suspend",
+				"pmx_rot_switch_release";
+		pinctrl-0 = <&pix_int_active>;
+		pinctrl-1 = <&pix_int_suspend>;
+		pinctrl-2 = <&pix_release>;
+		panel = <&dsi_wf012fb_amoled_12_cmd>;
+	};
+};

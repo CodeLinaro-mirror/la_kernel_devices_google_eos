@@ -1,0 +1,62 @@
+// SPDX-License-Identifier: GPL-2.0
+
+&nfc_enable_active {
+	/* active state */
+	mux {
+		/* Enable gpios */
+		pins = "gpio6";
+	};
+
+	config {
+		pins = "gpio6";
+	};
+};
+
+&nfc_enable_suspend {
+	/* sleep state */
+	mux {
+		/* Enable gpios */
+		pins = "gpio6";
+	};
+
+	config {
+		pins = "gpio6";
+	};
+};
+
+&qupv3_se0_i2c {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	status = "ok";
+	sn220@28 {
+		compatible = "nxp,sn-nci";
+		reg = <0x28>;
+		nxp,sn-irq = <&tlmm 7 0x00>;
+		nxp,sn-ven-rstn = <&tlmm 6 0x00>;
+		qcom,sn-clkreq = <&pm5100_gpios 4 0x00>;
+		interrupt-parent = <&tlmm>;
+		qcom,clk-src = "LNBBCLK3";
+		interrupts = <7 0>;
+		interrupt-names = "nfc_irq";
+		pinctrl-names = "nfc_active", "nfc_suspend";
+		pinctrl-0 = <&nfc_int_active &nfc_enable_active &nfc_clk_default>;
+		pinctrl-1 = <&nfc_int_suspend &nfc_enable_suspend>;
+		clocks = <&rpmcc RPM_SMD_LN_BB_CLK3_PIN>;
+		clock-names = "ref_clk";
+	};
+};
+
+&qupv3_se2_spi {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	status = "ok";
+	p61@0 {
+		compatible ="nxp,p61" ;
+		reg = <0>;
+		nxp,p61-rst = <&tlmm 40 0x00>;
+		spi-max-frequency =<20000000>;
+		nxp,nfcc = "0-0028";
+	};
+};
