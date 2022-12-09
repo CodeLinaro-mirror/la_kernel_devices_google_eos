@@ -1,35 +1,16 @@
 KERNEL_DIR=private/msm-google
+DEVICE_MODULES_DIR=private/google-modules/soc/msm
+# Compute the path of this project relative to KERNEL_DIR
+DEVICE_MODULES_REL_DIR=$(rel_path ${DEVICE_MODULES_DIR} ${KERNEL_DIR})
 
-. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
-. ${ROOT_DIR}/${KERNEL_DIR}/build.config.aarch64
+GKI_FRAGMENT_DEFCONFIG=${ROOT_DIR}/private/devices/google/eos/eos_gki.fragment
 
-DEFCONFIG=eos_gki_defconfig
-FRAGMENT_DEFCONFIG=${ROOT_DIR}/private/devices/google/eos/eos_gki.fragment
+. ${ROOT_DIR}/${DEVICE_MODULES_DIR}/build.config.sw5100
 
-PRE_DEFCONFIG_CMDS="KCONFIG_CONFIG=${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/configs/${DEFCONFIG} \
-${ROOT_DIR}/${KERNEL_DIR}/scripts/kconfig/merge_config.sh -m -r \
-${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/configs/gki_defconfig ${FRAGMENT_DEFCONFIG}"
-
-POST_DEFCONFIG_CMDS="rm ${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/configs/${DEFCONFIG}"
-
-MAKE_GOALS="
+MAKE_GOALS+="
 modules
 dtbs
-vendor/qcom/monaco.dtb
-vendor/qcom/monacop.dtb
 "
-
-FILES="
-vendor/qcom/monaco.dtb
-vendor/qcom/monacop.dtb
-"
-
-# Ensure the GKI kernel headers do not overwrite our headers
-GKI_SKIP_CP_KERNEL_HDR=1
-
-BUILD_BOOT_IMG=1
-BOOT_IMAGE_HEADER_VERSION=4
-KERNEL_BINARY=Image
 
 DTS_EXT_DIR="private/devices/google/eos/dts"
 BUILD_DTBO_IMG=1
@@ -39,20 +20,31 @@ MKDTIMG_DTBOS="
 ../devices/google/eos/dts/google/*.dtbo
 "
 
-LZ4_RAMDISK=1
+FILES+=""
 
-BUILD_INITRAMFS=1
+# Concatenate vendor_kernel_boot_modules.sw5100 (platform common) and vendor_kernel_boot_modules.eos (device specified) into one file
+POST_KERNEL_BUILD_CMDS="concat_vendor_kernel_boot_modules"
+function concat_vendor_kernel_boot_modules() {
+  cat ${DEVICE_MODULES_DIR}/vendor_kernel_boot_modules.sw5100 \
+    private/devices/google/eos/vendor_kernel_boot_modules.eos > \
+    ${OUT_DIR}/vendor_kernel_boot_modules.concat
+  MODULES_LIST=${OUT_DIR}/vendor_kernel_boot_modules.concat
+}
 
-TRIM_UNUSED_MODULES=1
+EXT_MODULES+="
+private/google-modules/amplifiers/cs40l26
+private/google-modules/modem/modemsmem
+private/google-modules/nanohub
+private/google-modules/sound/mcu_mic_codec
+private/google-modules/uwb/nxp/sr100
+"
 
-BUILD_VENDOR_KERNEL_BOOT=1
-MODULES_LIST=private/devices/google/eos/vendor_kernel_boot_modules.eos
-
-VENDOR_DLKM_MODULES_LIST=private/devices/google/eos/vendor_dlkm_modules.eos
-VENDOR_DLKM_MODULES_BLOCKLIST=private/devices/google/eos/vendor_dlkm.blocklist.eos
-
-EXT_MODULES=""
-
-if [[ -n "${GKI_BUILD_CONFIG_FRAGMENT}" ]]; then
-  . ${GKI_BUILD_CONFIG_FRAGMENT}
+if false; then
+EXT_MODULES+="
+private/google-modules/bms/misc
+private/google-modules/bms
+private/google-modules/nfc/nxp/snxxx
+private/google-modules/rotary-encoders/ots_pat9126
+private/google-modules/touch/novatek_touch/nt38350
+"
 fi
