@@ -4,7 +4,7 @@
 #include "eos-common.dtsi"
 #include "eos-haptics-v2.dtsi"
 #include "../google-dts-base/sw5100-mcu.dtsi"
-#include "eos-nanohub.dtsi"
+#include "../google-dts-base/sw5100-nanohub.dtsi"
 #include "eos-nfc-v2.dtsi"
 #include "eos-uwb-v2.dtsi"
 #include "eos-crown.dtsi"
