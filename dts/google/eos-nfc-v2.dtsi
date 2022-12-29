@@ -68,7 +68,25 @@
 	};
 };
 
-&qupv3_se2_spi_active {
+&qupv3_se2_spi_mosi_active {
+	config {
+		drive-strength = <4>;
+	};
+};
+
+&qupv3_se2_spi_miso_active {
+	config {
+		drive-strength = <4>;
+	};
+};
+
+&qupv3_se2_spi_clk_active {
+	config {
+		drive-strength = <4>;
+	};
+};
+
+&qupv3_se2_spi_cs_active {
 	config {
 		drive-strength = <4>;
 	};
