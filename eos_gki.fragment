@@ -3,3 +3,5 @@ CONFIG_GOOGLE_LOGBUFFER=m
 # CONFIG_QCOM_POWER_SUPPLY is not set
 # CONFIG_QPNP_SMBLIT is not set
 # CONFIG_QTI_QBG is not set
+# CONFIG_MSM_SEB is not set
+# CONFIG_MSM_SEB_RPMSG is not set
