@@ -14,7 +14,11 @@
 	qcom,mdss-dsi-panel-status-command-state = "dsi_lp_mode";
 	qcom,mdss-dsi-panel-status-value = <0x9c>;
 	qcom,mdss-dsi-panel-status-read-length = <1>;
-	qcom,esd-check-enabled;
+	/*
+	 * TODO: b/267644923: ESD te_signal_check is not supported anymore,
+	 * so ESD checking is temporarily disabled.
+	 */
+	//qcom,esd-check-enabled;
 
 	qcom,mdss-dsi-display-timings {
 		timing@0 {
