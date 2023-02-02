@@ -50,10 +50,5 @@ private/google-modules/rotary-encoders/ots_pat9126
 private/google-modules/sound/mcu_mic_codec
 private/google-modules/nfc/nxp/snxxx
 private/google-modules/uwb/nxp/sr100
-"
-
-if false; then
-EXT_MODULES+="
 private/google-modules/touch/novatek_touch/nt38350
 "
-fi
