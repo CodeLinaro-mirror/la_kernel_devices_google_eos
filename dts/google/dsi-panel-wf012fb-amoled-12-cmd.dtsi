@@ -86,11 +86,11 @@
 				];
 				qcom,mdss-dsi-hbm-on-command = [
 					15 01 00 00 00 00 02 ff 10 /* Page select */
-					15 01 00 00 00 00 02 66 02 /* Enter HBM */
+					15 01 00 00 17 00 02 66 02 /* Enter HBM */
 				];
 				qcom,mdss-dsi-hbm-off-command = [
 					15 01 00 00 00 00 02 ff 10 /* Page select */
-					15 01 00 00 00 00 02 66 00 /* Exit HBM */
+					15 01 00 00 17 00 02 66 00 /* Exit HBM */
 				];
 			};
 		};

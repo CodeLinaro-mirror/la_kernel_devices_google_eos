@@ -26,6 +26,21 @@
 	qcom,panel-supply-entries = <&dsi_panel_pwr_supply_nolab_amoled>;
 	qcom,platform-reset-gpio = <&pm5100_gpios 2 0>;
 	qcom,platform-reset-gpio-always-on;
+	touch,firmware = "novatek_ts_fw_boe.bin";
+};
+
+&dsi_amb120dd01_amoled_12_cmd {
+	qcom,panel-supply-entries = <&dsi_panel_pwr_supply_nolab_amoled>;
+	qcom,platform-reset-gpio = <&pm5100_gpios 2 0>;
+	qcom,platform-reset-gpio-always-on;
+	touch,firmware = "novatek_ts_fw_sdc.bin";
+};
+
+&dsi_amb120dd01_evt1_amoled_12_cmd {
+	qcom,panel-supply-entries = <&dsi_panel_pwr_supply_nolab_amoled>;
+	qcom,platform-reset-gpio = <&pm5100_gpios 2 0>;
+	qcom,platform-reset-gpio-always-on;
+	touch,firmware = "novatek_ts_fw_sdc_rot.bin";
 };
 
 &sde_dsi {
@@ -33,7 +48,9 @@
 };
 
 &novatek {
-	panel = <&dsi_wf012fb_amoled_12_cmd>;
+	panel = <&dsi_wf012fb_amoled_12_cmd
+		&dsi_amb120dd01_amoled_12_cmd
+		&dsi_amb120dd01_evt1_amoled_12_cmd>;
 };
 
 &qupv3_se1_i2c {
