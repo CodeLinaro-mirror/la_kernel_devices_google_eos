@@ -2,17 +2,16 @@
 
 eos_lte_overlays := \
 	eos-nff-v2.0-overlay.dtbo \
-	eos-nff-v2.0-sdc-overlay.dtbo \
 	eos-proto-v2.0-overlay.dtbo \
 	eos-evt-v1.0-overlay.dtbo \
-	eos-evt-v1.0-sdc-overlay.dtbo
+	eos-evt-v2.0-overlay.dtbo
 
 eos_lte_dtb := ../google-dts-base/sw5100.dtb
 
 eos_btwifi_overlays := \
 	eos-proto-v2.0-btwifi-overlay.dtbo \
 	eos-evt-v1.0-btwifi-overlay.dtbo \
-	eos-evt-v1.0-btwifi-sdc-overlay.dtbo
+	eos-evt-v2.0-btwifi-overlay.dtbo
 
 eos_btwifi_dtb := ../google-dts-base/sw5100-btwifi.dtb
 
