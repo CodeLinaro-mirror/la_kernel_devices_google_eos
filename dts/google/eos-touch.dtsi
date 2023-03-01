@@ -4,47 +4,28 @@
 
 &tlmm {
 	touch {
-		pmx_ts_active {
-			ts_int_active: ts_int_active {
-				mux {
-					pins = "gpio13";
-					function = "gpio";
-				};
+		ts_int_active: ts-int-active {
+			mux {
+				pins = "gpio13";
+				function = "gpio";
+			};
 
-				config {
-					pins = "gpio13";
-					drive-strength = <2>;
-				};
+			config {
+				pins = "gpio13";
+				drive-strength = <2>;
 			};
 		};
+	};
+};
 
-		pmx_ts_suspend {
-			ts_int_suspend: ts_int_suspend {
-				mux {
-					pins = "gpio13";
-					function = "gpio";
-				};
-
-				config {
-					pins = "gpio13";
-					drive-strength = <2>;
-					bias-pull-down;
-				};
-			};
-		};
-
-		pmx_ts_release {
-			ts_release: ts_release {
-				mux {
-					pins = "gpio13";
-					function = "gpio";
-				};
-
-				config {
-					pins = "gpio13";
-					drive-strength = <2>;
-					bias-pull-down;
-				};
+&pm5100_gpios {
+	touch {
+		nfc_active: nfc-active {
+			pinconf {
+				pins = "gpio11";
+				function = "normal";
+				input-enable;
+				power-source = <1>;
 			};
 		};
 	};
@@ -61,14 +42,13 @@
 		reg = <0x62>;
 		status = "okay";
 
-		pinctrl-names = "pmx_ts_active", "pmx_ts_suspend",
-				"pmx_ts_release";
+		pinctrl-names = "default";
 
-		pinctrl-0 = <&ts_int_active>;
-		pinctrl-1 = <&ts_int_suspend>;
-		pinctrl-2 = <&ts_release>;
+		pinctrl-0 = <&ts_int_active &nfc_active>;
 
 		novatek,irq-gpio = <&tlmm 13 GPIO_ACTIVE_HIGH>;
-		novatek,firmware-name = "novatek_ts_fw.bin";
+		novatek,nfc-active-gpio = <&pm5100_gpios 11 GPIO_ACTIVE_HIGH>;
+		novatek,nfc-active-ms = <10000>;
+		novatek,nfc-debounce-ms = <40>;
 	};
 };
