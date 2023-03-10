@@ -92,6 +92,16 @@
 					15 01 00 00 00 00 02 ff 10 /* Page select */
 					15 01 00 00 17 00 02 66 00 /* Exit HBM */
 				];
+				qcom,mdss-dsi-post-panel-on-command = [
+					15 01 00 00 00 00 02 ff 21
+					15 01 00 00 00 00 02 fb 01
+					15 01 00 00 00 00 02 5d 00 /* Disable master DBV */
+					15 01 00 00 00 00 02 ff 25
+					15 01 00 00 00 00 02 fb 01
+					15 01 00 00 00 00 02 74 a1
+					15 01 00 00 00 00 02 76 51 /* No gradual DBV change during mode transition */
+					15 01 00 00 00 00 02 ff 10 /* Page select */
+				];
 			};
 		};
 	};
