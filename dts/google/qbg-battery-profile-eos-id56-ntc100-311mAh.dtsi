@@ -21,12 +21,12 @@ qcom,qbg-battery-profile-eos-id56-ntc100-311mAh {
 	/*termination current (in mA) in recharge*/
 	qcom,recharge-iterm-ma = <30>;
 	qcom,jeita-fcc-ranges = <0  100 125000
-				101 415 400000
-				416 450 125000>;
+				100 415 400000
+				415 450 125000>;
 
 	qcom,jeita-fv-ranges = <0   100 4450000
-				101 415 4450000
-				416 450 4450000>;
+				100 415 4450000
+				415 450 4450000>;
 
 	/* COOL = 10 DegC, WARM = 41 DegC */
 	qcom,jeita-soft-thresholds = <0x2b8a 0x14de>;

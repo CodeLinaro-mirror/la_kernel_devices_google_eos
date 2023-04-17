@@ -23,12 +23,12 @@ qcom,qbg-battery-profile-eos-id100-ntc100-310mAh {
 	qcom,recharge-iterm-ma = <10>;
 
 	qcom,jeita-fcc-ranges = <0  150 156000
-				151 420 250000
-				421 450 250000>;
+				150 420 250000
+				420 450 250000>;
 
 	qcom,jeita-fv-ranges = <0   150 4300000
-				151 420 4350000
-				421 450 4300000>;
+				150 420 4350000
+				420 450 4300000>;
 
 	/* COOL = 15 DegC, WARM = 42 DegC */
 	qcom,jeita-soft-thresholds = <0x27c1 0x1444>;
