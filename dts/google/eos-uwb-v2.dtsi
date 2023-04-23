@@ -5,6 +5,7 @@
 	#size-cells = <0>;
 
 	status = "ok";
+	pinctrl-1 = <&qupv3_se3_spi_sleep>, <&qupv3_se3_spi_cs_sleep>;
 	sr100@0 {
 		compatible = "nxp,sr100";
 		status = "ok";
@@ -18,6 +19,31 @@
 		pinctrl-names = "default", "sleep";
 		pinctrl-0  = <&uwb_gpio_in_active &uwb_gpio_out_active>;
 		pinctrl-1  = <&uwb_gpio_in_sleep &uwb_gpio_out_sleep>;
+	};
+};
+
+&qupv3_se3_spi_sleep {
+	mux {
+		pins = "gpio14", "gpio15", "gpio16";
+	};
+
+	config {
+		pins = "gpio14", "gpio15", "gpio16";
+	};
+};
+
+&qupv3_se3_spi_pins {
+	qupv3_se3_spi_cs_sleep: qupv3_se3_spi_cs_sleep {
+		mux {
+			pins = "gpio17";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio17";
+			drive-strength = <6>;
+			bias-pull-up;
+		};
 	};
 };
 
