@@ -6,16 +6,16 @@
 
 	status = "ok";
 	pinctrl-1 = <&qupv3_se3_spi_sleep>, <&qupv3_se3_spi_cs_sleep>;
-	sr100@0 {
-		compatible = "nxp,sr100";
+	srxxx@0 {
+		compatible = "nxp,srxxx";
 		status = "ok";
 		reg = <0>;
 		spi-max-frequency = <16000000>;
-		nxp,sr100-irq = <&tlmm 56 0x00>;
-		nxp,sr100-ce = <&tlmm 38 0x00>;
-		nxp,sr100-ri = <&tlmm 37 0x00>;
-		nxp,sr100-dig-supply = <&L17A>;
-		nxp,sr100-rf-supply = <&L16A>;
+		nxp,sr1xx-irq = <&tlmm 56 0x00>;
+		nxp,sr1xx-ce = <&tlmm 38 0x00>;
+		nxp,sr1xx-ri = <&tlmm 37 0x00>;
+		nxp,sr1xx-dig-supply = <&L17A>;
+		nxp,sr1xx-rf-supply = <&L16A>;
 		pinctrl-names = "default", "sleep";
 		pinctrl-0  = <&uwb_gpio_in_active &uwb_gpio_out_active>;
 		pinctrl-1  = <&uwb_gpio_in_sleep &uwb_gpio_out_sleep>;
