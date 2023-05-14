@@ -66,7 +66,7 @@
 	};
 };
 
-&monaco_batterydata {
+&sw5100_batterydata {
 	#include "qbg-battery-profile-eos-id100-ntc100-310mAh.dtsi"
 	#include "qbg-battery-profile-eos-id39-ntc100-310mAh.dtsi"
 	#include "qbg-battery-profile-eos-id56-ntc100-311mAh.dtsi"
