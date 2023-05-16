@@ -43,6 +43,10 @@
 	pinctrl-1 = <&sde_dsi_default &sde_te_suspend>;
 };
 
+&monaco_snd {
+	qcom,cdc-dmic01-gpios = <&cdc_dmic01_gpios>;
+};
+
 &besbev_codec {
 	google,mic-bias1-always-on = <1>;
 };
