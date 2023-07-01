@@ -91,6 +91,13 @@
 			linux,can-disable;
 		};
 	};
+
+	petc_if: petc_if@0 {
+		compatible = "google,petc_if";
+		display-panels = <&dsi_wf012fb_amoled_12_cmd
+			&dsi_amb120dd01_amoled_12_cmd
+			&dsi_amb120dd01_evt1_amoled_12_cmd>;
+	};
 };
 
 &pm5100_charger {

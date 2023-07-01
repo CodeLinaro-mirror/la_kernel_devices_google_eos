@@ -49,6 +49,7 @@ private/google-modules/amplifiers/cs40l26
 private/google-modules/modem/modemsmem
 private/google-modules/nanohub
 private/google-modules/rotary-encoders/ots_pat9126
+private/google-modules/rotary-encoders/petc_input_filter
 private/google-modules/soc/msm/wlan_mac
 private/google-modules/sound/mcu_mic_codec
 private/google-modules/nfc/nxp/snxxx
