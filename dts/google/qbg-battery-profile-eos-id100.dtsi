@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
-qcom,qbg-battery-profile-eos-id100-ntc100-310mAh {
-	qcom,battery-type = "EOS_ID100K_NTC100K_310MAH";
+qcom,qbg-battery-profile-eos-id100 {
+	qcom,battery-type = "EOS_TEST_BATTERY";
 	qcom,batt-id-kohm = <100>;
 	/* Maximum fast charge current in micro-amps in battery profile. */
 	qcom,fcc-max-ua = <250000>;
