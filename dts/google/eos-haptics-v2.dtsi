@@ -49,6 +49,8 @@
 		reset-gpios = <&pm5100_gpios 13 0>;
 		VA-supply = <&L19A>;
 
+		cirrus,pm-active-timeout-ms=<0>;
+
 		cirrus,vibe-state;
 
 		cirrus,vpbr-enable;
