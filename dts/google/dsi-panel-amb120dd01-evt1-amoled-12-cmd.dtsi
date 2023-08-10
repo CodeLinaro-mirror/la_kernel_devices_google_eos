@@ -123,6 +123,9 @@
 					15 00 00 00 00 00 02 fb 01
 					15 00 00 00 00 00 02 74 a1
 					15 00 00 00 00 00 02 76 51 /* No gradual DBV change during mode transition */
+					15 00 00 00 00 00 02 ff d0 /* Page select */
+					15 00 00 00 00 00 02 f9 01 /* Non-reload when sleep out */
+					15 00 00 00 00 00 02 22 10 /* Turn off Force enable mipi hs circuit when LP00 */
 					15 00 00 00 00 00 02 ff 10 /* Page select */
 				];
 			};
