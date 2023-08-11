@@ -8,8 +8,7 @@
 	 */
 
 	dsi_wf012fb_amoled_12_cmd: qcom,mdss_dsi_wf012fb_amoled_12_cmd {
-		qcom,mdss-dsi-panel-name =
-			"BOE WF012FBM amoled cmd mode";
+		qcom,mdss-dsi-panel-name = "Eos-BOE-WF012FBM";
 		qcom,mdss-dsi-panel-type = "dsi_cmd_mode";
 		qcom,mdss-dsi-panel-physical-type = "oled";
 		qcom,mdss-dsi-virtual-channel-id = <0>;

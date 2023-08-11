@@ -8,8 +8,7 @@
 	 */
 
 	dsi_amb120dd01_amoled_12_cmd: qcom,mdss_dsi_amb120dd01_amoled_12_cmd {
-		qcom,mdss-dsi-panel-name =
-			"SDC AMB120DD01 amoled cmd mode";
+		qcom,mdss-dsi-panel-name = "Eos-SDC-AMB120DD01";
 		qcom,mdss-dsi-panel-type = "dsi_cmd_mode";
 		qcom,mdss-dsi-panel-physical-type = "oled";
 		qcom,mdss-dsi-virtual-channel-id = <0>;
