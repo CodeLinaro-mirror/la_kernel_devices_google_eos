@@ -103,4 +103,7 @@
 &pm5100_charger {
 	/* SDP 500mA mode for float chargers */
 	qcom,float-option = <2>;
+
+	/* Always charge on SDP by ignoring ICL requests from USB stack */
+	google,sdp-icl-req-ignored;
 };
