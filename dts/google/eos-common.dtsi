@@ -114,3 +114,7 @@
 &pm5100_qbg {
 	qcom,iterm-ma = <35>;
 };
+
+&extcon_usb_shim {
+	usb-gate-supported;
+};
