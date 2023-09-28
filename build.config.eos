@@ -20,6 +20,10 @@ MKDTIMG_DTBOS="
 ../devices/google/eos/dts/google/*.dtbo
 "
 
+DTC_INCLUDE+="
+${ROOT_DIR}/private/devices/google/eos/include
+"
+
 FILES+=""
 
 MODULES_RECOVERY_LIST=private/devices/google/eos/vendor_kernel_boot_recovery_modules.eos
