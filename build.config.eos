@@ -51,4 +51,5 @@ private/google-modules/soc/msm/wlan_mac
 private/google-modules/sound/mcu_mic_codec
 private/google-modules/nfc/nxp/snxxx
 private/google-modules/touch/novatek/nt38350
+private/google-modules/soc/msm/drivers/power/supply/google
 "
