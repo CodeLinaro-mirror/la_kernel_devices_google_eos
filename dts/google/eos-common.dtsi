@@ -97,6 +97,7 @@
 		display-panels = <&dsi_wf012fb_amoled_12_cmd
 			&dsi_amb120dd01_amoled_12_cmd
 			&dsi_amb120dd01_evt1_amoled_12_cmd>;
+		clones = <&pixart_pat9126 &pon_hlos>;
 	};
 };
 
