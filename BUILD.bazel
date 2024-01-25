@@ -1,0 +1,66 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+load(
+    "//private/google-modules/soc/msm:pixel_watch_utils.bzl",
+    "define_sw5100_pixel_watch",
+)
+
+filegroup(
+    name = "eos.dt-bindings",
+    srcs = glob([
+        "include/**",
+    ]),
+    visibility = [
+        "//private/devices/google/eos/dts:__pkg__",
+    ],
+)
+
+EOS_EXTERNAL_MODULES = [
+    "//private/msm-google-modules/bt:monaco_gki_modules",
+    "//private/msm-google-modules/wlan/platform:monaco_gki_modules",
+    "//private/msm-google-modules/wlan/qcacld-3.0:monaco_gki_qca_cld_wlan",
+    "//private/google-modules/amplifiers/cs40l26",
+    "//private/google-modules/rotary-encoders/ots_pat9126",
+    "//private/google-modules/rotary-encoders/petc_input_filter",
+    "//private/google-modules/soc/msm/bldr_log",
+    "//private/google-modules/soc/msm/wlan_mac",
+    "//private/google-modules/touch/novatek/nt38350:touch_nt38350",
+    # TODO: Enable once smblite-shim is fully supported "//private/google-modules/soc/msm/drivers/power/supply/google:google-smblite-hvdcp",
+]
+
+EOS_GKI_MODULES = [
+]
+
+EOS_DTBS = [
+    "google-dts-base/sw5100.dtb",
+    "google-dts-base/sw5100-btwifi.dtb",
+]
+
+EOS_OVERLAYS = [
+    "google/eos-nff-v2.0-overlay.dtbo",
+    "google/eos-proto-v2.0-overlay.dtbo",
+    "google/eos-evt-v1.0-overlay.dtbo",
+    "google/eos-evt-v2.0-overlay.dtbo",
+    "google/eos-dvt-v1.0-overlay.dtbo",
+    "google/eos-pvt-v1.0-overlay.dtbo",
+    "google/aurora-proto-v2.0-overlay.dtbo",
+    "google/aurora-evt-v1.0-overlay.dtbo",
+    "google/aurora-evt-v2.0-overlay.dtbo",
+    "google/aurora-dvt-v1.0-overlay.dtbo",
+    "google/aurora-pvt-v1.0-overlay.dtbo",
+]
+
+define_sw5100_pixel_watch(
+    name = "eos",
+    device_build_config = "build.config.eos_bazel",
+    device_defconfig_fragment = "eos_gki.fragment",
+    device_external_modules = EOS_EXTERNAL_MODULES,
+    device_gki_modules = EOS_GKI_MODULES,
+    device_tree_sources = "//private/devices/google/eos/dts:eos_dt_sources",
+    device_vendor_dlkm_blocklist = "vendor_dlkm.blocklist.eos",
+    device_vendor_kernel_boot_modules = "vendor_kernel_boot_modules.eos",
+    device_vendor_kernel_boot_recovery_modules = "vendor_kernel_boot_recovery_modules.eos",
+    dtb_overlays = EOS_OVERLAYS,
+    dtbs = EOS_DTBS,
+    dtstree_target = "//private/devices/google/eos/dts:eos.dt",
+)
