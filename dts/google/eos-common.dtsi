@@ -2,6 +2,9 @@
 #include <dt-bindings/gpio/gpio.h>
 #include <dt-bindings/input/input.h>
 
+#include "../google-dts-base/sw5100-rt595.dtsi"
+#include "../bt-devicetree/monaco-bt-standalone.dtsi"
+#include "../wlan-devicetree/monaco-standalone-cnss.dtsi"
 #include "../google-dts-base/sw5100-modem.dtsi"
 #include "../google-dts-base/sw5100-common-memory.dtsi"
 

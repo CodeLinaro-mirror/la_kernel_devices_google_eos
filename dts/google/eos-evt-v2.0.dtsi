@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0
 
-#include "../google-dts-base/sw5100-rt595.dtsi"
 #include "eos-common.dtsi"
 #include "eos-haptics-v2.dtsi"
 #include "../google-dts-base/sw5100-mcu.dtsi"
