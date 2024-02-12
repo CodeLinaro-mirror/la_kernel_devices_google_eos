@@ -47,4 +47,5 @@
 
 &besbev_codec {
 	google,mic-bias1-always-on = <1>;
+	qcom,cdc-mic-bias-voltage = <2904000 3000000>;
 };
