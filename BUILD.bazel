@@ -25,7 +25,6 @@ EOS_EXTERNAL_MODULES = [
     "//private/google-modules/soc/msm/bldr_log",
     "//private/google-modules/soc/msm/wlan_mac",
     "//private/google-modules/touch/novatek/nt38350:touch_nt38350",
-    # TODO: Enable once smblite-shim is fully supported "//private/google-modules/soc/msm/drivers/power/supply/google:google-smblite-hvdcp",
 ]
 
 EOS_GKI_MODULES = [
