@@ -24,7 +24,7 @@ EOS_EXTERNAL_MODULES = [
     "//private/google-modules/rotary-encoders/petc_input_filter",
     "//private/google-modules/soc/msm/bldr_log",
     "//private/google-modules/soc/msm/wlan_mac",
-    "//private/google-modules/touch/novatek/nt38350:touch_nt38350",
+    "//private/google-modules/touch/novatek/nt383x0:touch_nt383x0",
 ]
 
 EOS_GKI_MODULES = [

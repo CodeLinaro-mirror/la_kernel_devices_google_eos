@@ -5,4 +5,4 @@
 # lists from private/google-modules/soc/msm, as well as the list of platform
 # common modules needed for recovery in private/google-modules/soc/msm).
 #
-touch_nt38350.ko
+touch_nt383x0.ko
