@@ -51,7 +51,7 @@ EOS_OVERLAYS = [
 
 define_sw5100_pixel_watch(
     name = "eos",
-    device_build_config = "build.config.eos_bazel",
+    device_build_config = "build.config.eos",
     device_defconfig_fragment = "eos_gki.fragment",
     device_external_modules = EOS_EXTERNAL_MODULES,
     device_gki_modules = EOS_GKI_MODULES,
