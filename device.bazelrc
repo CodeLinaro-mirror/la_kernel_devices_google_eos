@@ -2,4 +2,6 @@
 #
 # Copyright (C) 2024 Google LLC
 
-build:eos --//private/google-modules/soc/msm:msm_kernel_build=//private/devices/google/eos:sw5100_eos
+# This is a placeholder so that --config=eos can expand to something. It can
+# be replaced with a meaningful setting when the need arises.
+build:eos --//private/google-modules/soc/msm:msm_kernel_build=//private/google-modules/soc/msm:sw5100

@@ -2,9 +2,6 @@
 
 """File containing information about kernel modules for Eos."""
 
-EOS_GKI_MODULES = [
-]
-
 EOS_VENDOR_KERNEL_BOOT_MODULES = [
 ]
 
