@@ -4,6 +4,14 @@ load(
     "//private/google-modules/soc/msm:pixel_watch_utils.bzl",
     "define_sw5100_pixel_watch",
 )
+load(
+    ":modules.bzl",
+    "EOS_GKI_MODULES",
+    "EOS_VENDOR_DLKM_BLOCKLIST_MODULES",
+    "EOS_VENDOR_DLKM_MODULES",
+    "EOS_VENDOR_KERNEL_BOOT_MODULES",
+    "EOS_VENDOR_KERNEL_BOOT_RECOVERY_MODULES",
+)
 
 filegroup(
     name = "eos.dt-bindings",
@@ -25,9 +33,6 @@ EOS_EXTERNAL_MODULES = [
     "//private/google-modules/soc/msm/bldr_log",
     "//private/google-modules/soc/msm/wlan_mac",
     "//private/google-modules/touch/novatek/nt383x0:touch_nt383x0",
-]
-
-EOS_GKI_MODULES = [
 ]
 
 EOS_DTBS = [
@@ -56,9 +61,10 @@ define_sw5100_pixel_watch(
     device_external_modules = EOS_EXTERNAL_MODULES,
     device_gki_modules = EOS_GKI_MODULES,
     device_tree_sources = "//private/devices/google/eos/dts:eos_dt_sources",
-    device_vendor_dlkm_blocklist = "vendor_dlkm.blocklist.eos",
-    device_vendor_kernel_boot_modules = "vendor_kernel_boot_modules.eos",
-    device_vendor_kernel_boot_recovery_modules = "vendor_kernel_boot_recovery_modules.eos",
+    device_vendor_dlkm_blocklist = EOS_VENDOR_DLKM_BLOCKLIST_MODULES,
+    device_vendor_dlkm_modules = EOS_VENDOR_DLKM_MODULES,
+    device_vendor_kernel_boot_modules = EOS_VENDOR_KERNEL_BOOT_MODULES,
+    device_vendor_kernel_boot_recovery_modules = EOS_VENDOR_KERNEL_BOOT_RECOVERY_MODULES,
     dtb_overlays = EOS_OVERLAYS,
     dtbs = EOS_DTBS,
     dtstree_target = "//private/devices/google/eos/dts:eos.dt",
