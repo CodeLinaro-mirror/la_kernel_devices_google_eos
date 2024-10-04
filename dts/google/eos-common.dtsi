@@ -11,6 +11,10 @@
 #include "eos-sde-display.dtsi"
 #include "eos-touch.dtsi"
 
+&aliases {
+	hsuart1 = "/soc/qcom,qupv3_0_geni_se@4ac0000/qcom,qup_uart_a@4a9c000";
+};
+
 &pm5100_gpios {
 	#gpio-cells = <2>;
 
